@@ -358,3 +358,26 @@ fn gateway_limits_override_profiles_and_invalid_metadata_never_reaches_client_fi
     assert!(!paths.target(FileKind::CodexConfig).exists());
     assert!(!paths.has_backup(Client::Codex));
 }
+
+#[test]
+fn recent_openai_models_keep_image_and_reasoning_capabilities_with_id_only_catalogs() {
+    for id in ["gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"] {
+        let selected = vec![id.to_string()];
+        let catalog: Value = serde_json::from_str(
+            &models::build_codex_catalog(&json!({"data": [{"id": id}]}), &selected).unwrap(),
+        ).unwrap();
+        let model = &catalog["models"][0];
+        assert_eq!(model["input_modalities"], json!(["text", "image"]), "{id}");
+        assert!(model["supported_reasoning_levels"].as_array().unwrap().iter().any(|level| level["effort"] == "ultra"), "{id}");
+        assert_eq!(model["multi_agent_reasoning_effort"], "xhigh", "{id}");
+    }
+}
+
+#[test]
+fn gateway_service_tiers_are_preserved_in_codex_catalog() {
+    let selected = vec!["gpt-6.3-astra".to_string()];
+    let tiers = json!([{ "id": "priority", "name": "Fast", "description": "Faster responses" }]);
+    let payload = json!({"models": [{"slug": "gpt-6.3-astra", "service_tiers": tiers}]});
+    let catalog: Value = serde_json::from_str(&models::build_codex_catalog(&payload, &selected).unwrap()).unwrap();
+    assert_eq!(catalog["models"][0]["service_tiers"], tiers);
+}

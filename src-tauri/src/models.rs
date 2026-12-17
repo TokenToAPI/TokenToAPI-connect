@@ -263,6 +263,7 @@ const CODEX_MODEL_METADATA_FIELDS: &[&str] = &[
     "supported_reasoning_levels",
     "supports_reasoning_summaries",
     "multi_agent_reasoning_effort",
+    "service_tiers",
 ];
 
 fn reasoning_description(effort: &str) -> &'static str {

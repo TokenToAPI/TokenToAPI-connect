@@ -253,5 +253,86 @@
       "xhigh",
       "max"
     ]
+  },
+  "gpt-6.1-terra": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "default": "low",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 500000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": null
+  },
+  "gpt-6.2-sol": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "default": "low",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 500000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": null
+  },
+  "gpt-6.2-astra": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "default": "low",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 272000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": null
+  },
+  "gpt-6.3-astra": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "default": "low",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra",
+      "persistent"
+    ],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 272000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": null
   }
 }
