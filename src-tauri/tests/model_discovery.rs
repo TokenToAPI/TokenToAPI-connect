@@ -706,3 +706,66 @@ async fn gemini_discovery_uses_native_catalog_and_excludes_media_models() {
     let safe = serde_json::to_string(&models::DiscoverySession::new(data).response()).unwrap();
     assert!(!safe.contains("sk-test"));
 }
+
+#[test]
+fn gateway_effort_updates_speed_tiers_and_image_detail_metadata_survive() {
+    let payload = serde_json::json!({"models":[{
+        "slug":"custom-fast-vision",
+        "context_window":272000,
+        "input_modalities":["text","image"],
+        "supports_image_detail_original":true,
+        "default_reasoning_level":"low",
+        "supported_reasoning_levels":["low","high","max","ultra","persistent"],
+        "supports_reasoning_summaries":true,
+        "supports_reasoning_summary_parameter":true,
+        "supports_reasoning_effort_updates":true,
+        "default_service_tier":"priority",
+        "service_tiers":[{"id":"priority","name":"Fast","description":"2x speed, increased usage"}],
+        "additional_speed_tiers":["fast"],
+        "supports_search_tool":true
+    }]});
+    let generated = models::build_codex_catalog(&payload, &["custom-fast-vision".into()]).unwrap();
+    let parsed: serde_json::Value = serde_json::from_str(&generated).unwrap();
+    let model = &parsed["models"][0];
+    assert_eq!(model["input_modalities"], serde_json::json!(["text", "image"]));
+    assert_eq!(model["supports_image_detail_original"], true);
+    assert_eq!(model["supports_reasoning_effort_updates"], true);
+    assert_eq!(model["supports_reasoning_summary_parameter"], true);
+    assert_eq!(model["default_service_tier"], "priority");
+    assert_eq!(model["additional_speed_tiers"], serde_json::json!(["fast"]));
+    assert_eq!(model["service_tiers"][0]["id"], "priority");
+    assert_eq!(
+        model["supported_reasoning_levels"][4]["description"],
+        "Keep working on long-running tasks"
+    );
+    assert_eq!(model["supports_search_tool"], false);
+}
+
+#[test]
+fn gpt_6x_bundled_profiles_preserve_image_effort_and_fast_tier_metadata() {
+    for id in ["gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"] {
+        let payload = serde_json::json!({"data":[{"id":id}]});
+        let generated = models::build_codex_catalog(&payload, &[id.into()]).unwrap();
+        let parsed: serde_json::Value = serde_json::from_str(&generated).unwrap();
+        let model = &parsed["models"][0];
+        assert_eq!(model["input_modalities"], serde_json::json!(["text", "image"]), "{id}");
+        assert_eq!(model["supports_image_detail_original"], true, "{id}");
+        assert_eq!(model["supports_reasoning_effort_updates"], true, "{id}");
+        assert_eq!(model["additional_speed_tiers"], serde_json::json!(["fast"]), "{id}");
+        assert_eq!(model["service_tiers"][0]["id"], "priority", "{id}");
+        assert_eq!(model["default_reasoning_level"], "low", "{id}");
+    }
+    let payload = serde_json::json!({"data":[{"id":"gpt-6.3-astra"}]});
+    let generated = models::build_codex_catalog(&payload, &["gpt-6.3-astra".into()]).unwrap();
+    let parsed: serde_json::Value = serde_json::from_str(&generated).unwrap();
+    let efforts: Vec<_> = parsed["models"][0]["supported_reasoning_levels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|level| level["effort"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        efforts,
+        vec!["low", "medium", "high", "xhigh", "max", "ultra", "persistent"]
+    );
+}

@@ -10,12 +10,22 @@
   },
   "gpt-5.4": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "medium",
     "levels": ["low", "medium", "high", "xhigh"],
     "context_window": 272000,
     "max_context_window": 1000000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-5.2-codex": {
     "input_modalities": ["text", "image"],
@@ -117,15 +127,27 @@
   },
   "gpt-5.5": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "medium",
     "levels": ["low", "medium", "high", "xhigh"],
     "context_window": 272000,
     "max_context_window": 272000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-5.4-mini": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "medium",
     "levels": ["low", "medium", "high", "xhigh"],
     "context_window": 272000,
@@ -135,41 +157,161 @@
   },
   "gpt-5.6-sol": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "low",
     "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
     "context_window": 272000,
     "max_context_window": 872000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-5.6-terra": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "medium",
     "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
     "context_window": 272000,
     "max_context_window": 872000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-6-astra": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "low",
     "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
     "multi_agent_reasoning_effort": "xhigh",
     "context_window": 272000,
     "max_context_window": 872000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-6.1-sol": {
     "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
     "default": "low",
     "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
     "multi_agent_reasoning_effort": "xhigh",
     "context_window": 272000,
     "max_context_window": 872000,
     "auto_compact_token_limit": null,
-    "effective_context_window_percent": 95
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
+  },
+  "gpt-6.1-terra": {
+    "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
+    "default": "low",
+    "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 500000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "1.5x speed"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
+  },
+  "gpt-6.2-sol": {
+    "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
+    "default": "low",
+    "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 272000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
+  },
+  "gpt-6.2-astra": {
+    "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
+    "default": "low",
+    "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 272000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
+  },
+  "gpt-6.3-astra": {
+    "input_modalities": ["text", "image"],
+    "supports_image_detail_original": true,
+    "supports_reasoning_effort_updates": true,
+    "default": "low",
+    "levels": ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"],
+    "multi_agent_reasoning_effort": "xhigh",
+    "context_window": 272000,
+    "max_context_window": 872000,
+    "auto_compact_token_limit": null,
+    "effective_context_window_percent": 95,
+    "service_tiers": [
+      {
+        "id": "priority",
+        "name": "Fast",
+        "description": "2x speed, increased usage"
+      }
+    ],
+    "additional_speed_tiers": ["fast"]
   },
   "gpt-6-sol": {
     "input_modalities": ["text", "image"],

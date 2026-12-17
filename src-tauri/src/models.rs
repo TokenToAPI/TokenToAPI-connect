@@ -259,10 +259,19 @@ const CODEX_MODEL_METADATA_FIELDS: &[&str] = &[
     "auto_compact_token_limit",
     "effective_context_window_percent",
     "input_modalities",
+    "supports_image_detail_original",
     "default_reasoning_level",
     "supported_reasoning_levels",
     "supports_reasoning_summaries",
+    "supports_reasoning_summary_parameter",
+    "default_reasoning_summary",
+    "supports_reasoning_effort_updates",
     "multi_agent_reasoning_effort",
+    "service_tiers",
+    "additional_speed_tiers",
+    "default_service_tier",
+    "support_verbosity",
+    "default_verbosity",
 ];
 
 fn reasoning_description(effort: &str) -> &'static str {
@@ -273,6 +282,9 @@ fn reasoning_description(effort: &str) -> &'static str {
         "medium" => "Balances speed and reasoning depth for everyday tasks",
         "high" => "Greater reasoning depth for complex problems",
         "xhigh" => "Extra high reasoning depth for complex problems",
+        "max" => "Maximum reasoning depth for the hardest problems",
+        "ultra" => "Maximum reasoning with automatic task delegation",
+        "persistent" => "Keep working on long-running tasks",
         _ => "",
     }
 }
@@ -411,7 +423,7 @@ pub async fn discover(input: DiscoveryInput) -> Result<DiscoveredModels, String>
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|_| "Could not initialize the network connection.")?;
-    const CODEX_CATALOG_CLIENT_VERSION: &str = "0.162.0";
+    const CODEX_CATALOG_CLIENT_VERSION: &str = "0.177.0";
     let endpoint = if input.client == Client::Gemini {
         format!("{root}/v1beta/models")
     } else {
@@ -616,8 +628,21 @@ pub fn build_codex_catalog(payload: &Value, selected: &[String]) -> Result<Strin
                         .collect(),
                 );
                 row["supports_reasoning_summaries"] = json!(true);
-                if !profile["multi_agent_reasoning_effort"].is_null() {
-                    row["multi_agent_reasoning_effort"] = profile["multi_agent_reasoning_effort"].clone();
+                for key in [
+                    "multi_agent_reasoning_effort",
+                    "supports_image_detail_original",
+                    "supports_reasoning_effort_updates",
+                    "supports_reasoning_summary_parameter",
+                    "default_reasoning_summary",
+                    "service_tiers",
+                    "additional_speed_tiers",
+                    "default_service_tier",
+                    "support_verbosity",
+                    "default_verbosity",
+                ] {
+                    if let Some(value) = profile.get(key).filter(|value| !value.is_null()) {
+                        row[key] = value.clone();
+                    }
                 }
             }
 
