@@ -93,7 +93,7 @@ async fn discovery_authenticates_to_models_without_paid_inference() {
     let safe = serde_json::to_string(&models::DiscoverySession::new(data).response()).unwrap();
     assert!(!safe.contains("sk-test-not-a-real-key"));
     let received = server.join().unwrap();
-    assert!(received.starts_with("GET /v1/models?client_version="));
+    assert!(received.starts_with("GET /v1/models?client_version=0.177.3 "));
     assert!(received
         .to_lowercase()
         .contains("authorization: bearer sk-test-not-a-real-key"));

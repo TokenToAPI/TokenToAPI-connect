@@ -262,8 +262,15 @@ const CODEX_MODEL_METADATA_FIELDS: &[&str] = &[
     "default_reasoning_level",
     "supported_reasoning_levels",
     "supports_reasoning_summaries",
+    "supports_reasoning_effort_updates",
     "multi_agent_reasoning_effort",
     "service_tiers",
+    "additional_speed_tiers",
+    "default_service_tier",
+    "supports_image_detail_original",
+    "support_verbosity",
+    "default_verbosity",
+    "supported_verbosity_levels",
 ];
 
 fn reasoning_description(effort: &str) -> &'static str {
@@ -412,7 +419,7 @@ pub async fn discover(input: DiscoveryInput) -> Result<DiscoveredModels, String>
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|_| "Could not initialize the network connection.")?;
-    const CODEX_CATALOG_CLIENT_VERSION: &str = "0.162.0";
+    const CODEX_CATALOG_CLIENT_VERSION: &str = "0.177.3";
     let endpoint = if input.client == Client::Gemini {
         format!("{root}/v1beta/models")
     } else {
