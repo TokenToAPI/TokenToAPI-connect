@@ -1,7 +1,10 @@
-aa550def21a0d65a72015474a2ffcc62cfe54c660110b9c98a60017f42107b0e  TokenToAPI-Connect-0.2.1-Windows-x64-portable.zip
-42be9cfe3f8913e4d67b575e20e7713c4157aaf0786de724383aecdda44a846e  TokenToAPI-Connect-0.2.1-Windows-x64-setup.exe
-048599132800615de8ab25ca9d6a2eba0ab8badc91792a595141d08c8b9540ca  TokenToAPI-Connect-0.2.1-Windows-x64-setup.exe.sig
-d09ebd157112364834ebc34e7cce64927a47fb067553a8393c9db08492a02104  TokenToAPI-Connect-0.2.1-macOS-arm64.app.tar.gz
-7b6f7ae92e0f460ea00e36e0d36e50aef06ac1e83b2f67a31e1057ac93dbb336  TokenToAPI-Connect-0.2.1-macOS-arm64.app.tar.gz.sig
-af50bc97e792bbc0f6670b234b4ebf059979325bbd51a7112b0f81381d4e9e44  TokenToAPI-Connect-0.2.1-macOS-arm64.zip
-e4e2da13b83b18845e5b736a814ccb4862a32dabe073e4c1372fe41701acf13a  latest.json
+361231c58118586ff80235d2ac58e6c1db7f4523f4c4ca51fbd0fe5a8f8a71ab  DOWNLOADS-SHA256SUMS.txt
+8e802db4e9d62ecaa276ed36427c901ede051ce20ecdb62fd6ad3ef7c94cf7f3  TokenToAPI-Connect-0.2.4-Windows-x64-portable.zip
+0336f872a782461d46f763573f8a525caa5a1d6e366da54a50754b9bbb59c526  TokenToAPI-Connect-0.2.4-Windows-x64-setup.exe
+3ae65870f30bfff7104bc4d14cc722fd5d60d72bbc5228895b8572ccb05fa3c3  TokenToAPI-Connect-0.2.4-Windows-x64-setup.exe.sig
+6592f0a24d0292b358d6471b518046cfb435c3540b26e081d6a206fb11801e2c  TokenToAPI-Connect-0.2.4-macOS-arm64.app.tar.gz
+bed0bd7b3579b48e2dea816e52f1e4e7d9f1631663cfd90dd548ac90f1bfad3c  TokenToAPI-Connect-0.2.4-macOS-arm64.app.tar.gz.sig
+c9155b1452f846dca15176912694def8a3650909a3da973fe71b0f712066de9d  TokenToAPI-Connect-0.2.4-macOS-arm64.zip
+0336f872a782461d46f763573f8a525caa5a1d6e366da54a50754b9bbb59c526  TokenToAPI-Connect-Windows-x64-setup.exe
+c9155b1452f846dca15176912694def8a3650909a3da973fe71b0f712066de9d  TokenToAPI-Connect-macOS-arm64.zip
+dad3929355a800d471c97e1fc638f64b013bc1601af4ac32d6e8726ee0b7b307  latest.json

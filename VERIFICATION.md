@@ -1,3 +1,9 @@
+# v0.2.4 release candidate verification — 2026-12-17
+
+- Frozen frontend install, TypeScript, UI, lifecycle and web build checks passed on macOS.
+- Locked Rust core tests and isolated signed v0.2.3-to-v0.2.4 macOS upgrade tests passed.
+- Native Windows acceptance and live model routes remain to be verified.
+
 # v0.2.3 verification — 2026-11-28
 
 - Apple's native decoder reproduced the scrambled 32×32 image from the checksum-verified v0.2.2 Mac package. It decoded the replacement at 16×16, 32×32 and 128×128 at both 1× and 2×. The v0.2.3 ZIP and updater archive contain byte-identical app files and pass strict ad-hoc signature verification.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Preserve advertised image, reasoning and Fast mode capabilities in Codex configurations.
+- Update discovery compatibility and bundled profiles for recent models.
+
 ## 0.2.3
 
 - Fix the scrambled TokenToAPI Connect app icon shown at small sizes on macOS.
