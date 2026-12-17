@@ -2,7 +2,7 @@
 
 - Frozen frontend install, TypeScript, UI, lifecycle and web build checks passed on macOS.
 - Locked Rust core tests and isolated signed v0.2.3-to-v0.2.4 macOS upgrade tests passed.
-- Native Windows acceptance and live model routes remain to be verified.
+- Native Windows installer and Gemini CLI compatibility jobs passed in [Windows acceptance](https://github.com/OverdogLab/TokenToAPI-connect/actions/runs/50097339103). Live model routes remain to be verified.
 
 # v0.2.3 verification — 2026-11-28
 
